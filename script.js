@@ -930,7 +930,7 @@ if (matrixCanvas) {
     const matrixCtx = matrixCanvas.getContext("2d");
 
     const chars =
-        "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        " アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     const letters = chars.split("");
     const fontSize = 16;
