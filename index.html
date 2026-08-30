@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Homepage</title>
+  <link rel="stylesheet" href="Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Noto+Sans+JP:wght@700&family=Noto+Sans+SC:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div id="splash">
+  <h1 id="logo" data-text="HTA">HTA</h1>
+  <button id="open-btn" class="splash-open" type="button">open</button>
+  <!--<div id="particles"></div> -->
+</div>
+  <!-- Navigation -->
+  <!--<nav>
+    <h2>MySite</h2>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#links">Links</a>
+    </div>
+  </nav> -->
+<div class="scope-wrapper">
+  <canvas id="oscilloscope"></canvas>
+  <canvas id="trail"></canvas>
+  <button id="audio-toggle" class="ps2-toggle" type="button" aria-label="Play or pause audio">
+    <span class="icon">▶</span>
+    <span class="label">PLAY</span>
+  </button>
+</div>
+<div class="eq-wrapper">
+  <canvas id="eq-visualizer"></canvas>
+</div>
+<div class="video-background">
+  <video autoplay muted loop playsinline>
+    <source src="gt4 menu video big.mp4" type="video/mp4">
+  </video>
+</div>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="speed-streak"></div>
+    <div class="speed-streak"></div>
+    <div class="speed-streak"></div>
+    <div class="speed-streak"></div>
+    <div class="speed-streak"></div>
+    <div class="speed-streak"></div>
+    <h1 class="mid-header"> Hit The Apex</h1>
+    <p id="hero-text">NEOOOOOWWWWWWWWW</p>
+  </section>
+ <!-- Hero Section 
+<section id="about" class="section hidden">
+  <div class="speed-streak"></div>
+  <h2>About</h2>
+  <p>This is my personal homepage with useful links and cool design.</p>
+</section>
+
+<section id="links" class="section hidden">
+  <div class="speed-streak"></div>
+  <div class="speed-streak"></div>
+  <h2>My Links</h2>
+  <div class="links">
+    <a href="https://google.com">Google</a>
+    <a href="https://youtube.com">YouTube</a>
+  </div>
+</section>
+-->
+
+  <!-- ps2 orbs -->
+<div class="ps2-bg">
+  <div class="orb"></div>
+</div>
+
+  <div class="overlay"> 
+    <div class="music-zone zone-pump-it-up" data-effect="pump" data-song="music/PUMP IT UP SNIPPET.wav" data-start="0" data-message="PUMP IT UP"></div>
+    <div class="music-zone zone-keep-it-movin" data-effect="movin" data-song="music/KEEP IT MOVIN SNIPPET.wav" data-start="0" data-message="KEEP IT MOVIN"></div>
+    <div class="music-zone zone-acid-bath" data-effect="matrix" data-song="music/acid bath snippet.wav" data-start="0" data-message="ACID BATH"></div>
+    <div class="music-zone zone-final-signal" data-effect="signal" data-song="music/connect jungle sample snippet.wav" data-start="0" data-message="FINAL SIGNAL"></div>
+  </div>
+
+  <div class="keep-it-movin-effect">
+    <img
+        src="KEEP IT MOVIN logo transparent no halftone.png"
+        alt="Keep It Movin"
+    >
+</div>
+
+
+<div class="pump-it-up-effect">
+    <img
+        src="pump it up logo 3.png"
+        alt="Pump It Up"
+        class="pump-logo"
+    >
+    <div class = "pump-it-up-scroll">
+<svg viewBox="0 0 600 600">
+
+    <!-- Clockwise rectangle -->
+     <g transform="translate(50, 30) scale(1.5)">
+    <path
+        id="rect"
+        d="M100 270 H500 V330 H100 Z"
+        
+        fill="none"
+    /></g>
+    <text>
+        <textPath id="pump-text" href="#rect">
+      PUMP IT UP • PUMP IT UP • PUMP IT UP • PUMP IT UP •
+PUMP IT UP • PUMP IT UP • PUMP IT UP • PUMP IT UP •
+PUMP IT UP • PUMP IT UP • PUMP IT UP • PUMP IT UP •
+PUMP IT UP • PUMP IT UP • PUMP IT UP • PUMP IT UP •
+PUMP IT UP • PUMP IT UP • PUMP IT UP • PUMP IT UP •
+        </textPath>
+    </text>
+
+</svg>
+</div>
+</div>
+
+
+  <!-- TODO VAN MIJ MATRIXCODE -->
+  <div id="matrix-container">
+    <canvas id="matrix"></canvas>
+    <div class="acid-bath-wrapper">
+        <h1 class="acid-bath-title">
+        ACID BATH</h1>
+    </div>
+</div>
+
+ <div class="final-signal-effect">
+      <div class="signal">
+
+         <div class="layer ghost" style="--x:-90; --y:-25;">
+              <span>FINAL</span>
+              <span>SIGNAL</span>
+          </div>
+
+          <div class="layer ghost" style="--x:70; --y:-35;">
+              <span>FINAL</span>
+              <span>SIGNAL</span>
+          </div>
+
+          <div class="layer ghost" style="--x:-55; --y:45;">
+              <span>FINAL</span>
+              <span>SIGNAL</span>
+          </div>
+
+         <div class="layer ghost" style="--x:95; --y:30;">
+              <span>FINAL</span>
+              <span>SIGNAL</span>
+          </div>
+
+          <div class="layer main">
+              <span>FINAL</span>
+              <span>SIGNAL</span>
+          </div>
+
+      </div>
+  </div>
+
+
+  <div class="center-deadzone"></div>
+  <button id="background-toggle" class="background-toggle">Hide video</button>
+  <button id="information" class = "information">I</button>
+
+  <audio id="player" preload="auto"></audio>
+  <audio id="splash-sfx" preload="auto" src="music/long_swell_24_D.wav"></audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

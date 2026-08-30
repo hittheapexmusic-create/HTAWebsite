@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Rain</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+    }
+
+    #matrix {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<script>
+const matrixCanvas = document.getElementById("matrix");
+const matrixCtx = matrixCanvas.getContext("2d");
+const speed = 0.3;
+
+const chars =
+    "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const letters = chars.split("");
+const fontSize = 16;
+
+let columns = 0;
+let drops = [];
+
+function resizeMatrix() {
+    // matrixCanvas.width = window.innerWidth;
+    // matrixCanvas.height = window.innerHeight;
+        matrixCanvas.width = 2000;
+ matrixCanvas.height = 2000;
+
+    columns = Math.floor(matrixCanvas.width / fontSize);
+
+    drops = [];
+    for (let i = 0; i < columns; i++) {
+        drops[i] = Math.floor(Math.random() * -100);
+    }
+
+    matrixCtx.fillStyle = "#000";
+    matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+}
+
+function drawMatrix() {
+    // Fade old characters away
+    matrixCtx.fillStyle = "rgba(0, 0, 0, 0.06)";
+    matrixCtx.fillRect(
+        0,
+        0,
+        matrixCanvas.width,
+        matrixCanvas.height
+    );
+
+    matrixCtx.fillStyle = "#00ff41";
+    matrixCtx.font = `${fontSize}px monospace`;
+
+    // No glow
+    matrixCtx.shadowBlur = 0;
+
+    for (let i = 0; i < drops.length; i++) {
+        const text =
+            letters[Math.floor(Math.random() * letters.length)];
+
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        matrixCtx.fillText(text, x, y);
+
+        if (
+            y > matrixCanvas.height &&
+            Math.random() > 0.985
+        ) {
+            drops[i] = Math.floor(Math.random() * -50);
+        }
+
+        drops[i] += speed;
+    }
+
+    requestAnimationFrame(drawMatrix);
+}
+
+window.addEventListener("resize", resizeMatrix);
+
+resizeMatrix();
+drawMatrix();
+</script>
+
+</body>
+</html>
